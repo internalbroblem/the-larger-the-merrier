@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "The Larger The Merrier",
+  "version": "1.0",
+
+  "description": "Makes it so images viewed from twitter's image url (pbs.twimg.com) are in high resolution. Also supports Bluesky",
+
+  "icons": {
+    "48": "icons/border-48.png",
+    "96": "icons/border-96.png"
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "TLTM@internal.org",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["*://pbs.twimg.com/*"],
+      "js": ["thelargerthemerrier.js"]
+    },
+    {
+     "matches": ["*://cdn.bsky.app/*"],
+     "js": ["thelargerthemerrier_bsky.js"]
+    }
+  ]
+}
